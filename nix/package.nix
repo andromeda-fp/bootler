@@ -9,10 +9,10 @@ in
   stdenv.mkDerivation {
     pname = "bootler";
     version = "0.1.0";
-    src = ./.;
+    src = ../.;
     buildPhase = ''
-      ${nasm}/bin/nasm boot.asm -o boot.bin
-      ${nasm}/bin/nasm kernel.asm -o kernel.bin
+      ${nasm}/bin/nasm asm/boot.asm -o boot.bin
+      ${nasm}/bin/nasm asm/kernel.asm -o kernel.bin
 
       dd if=/dev/zero of=${bootImg} bs=512 count=2
       dd if=boot.bin of=${bootImg} conv=notrunc
