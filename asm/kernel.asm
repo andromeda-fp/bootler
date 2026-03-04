@@ -1,4 +1,4 @@
-[bits 32]
+[bits 64]
 
 mov al, 'K'
 out dx, al
@@ -18,6 +18,6 @@ mov al, 0x0A
 out dx, al
 mov al, 0x00
 out dx, al
-jmp $
-
-times 512-($-$$) db 0
+.done
+  hlt
+  jmp .done
