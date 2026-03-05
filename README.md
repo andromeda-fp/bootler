@@ -1,3 +1,5 @@
+Call me Terry Davis because... actually please don't. I have visions: aspirations, not hallucinations :p
+
 # bootle
 
 hobby kernel written in rust. It's just for playing around... for now :p
@@ -16,11 +18,18 @@ run with `nix run git+https://git.mtgmonkey.net/andromeda/bootler#bootler`
 +------ 0x00100000 ------+
 | hardware, bios stuff   |
 +------ 0x00080000 ------+
-| free                   |
+|                        |
+|                        |
 +------ 0x00010200 ------+
-| kernel (kernel.asm)    |
+| x86_64 kernel          |
 +------ 0x00010000 ------+
-| free                   |
+|                        |
+|                        |
++------ 0x00009000 ------+
+| IDT                    |
++------ 0x00008000 ------+
+|                        |
+|                        |
 +------ 0x00007E00 ------+
 | bootloader (boot.asm)  |
 +------ 0x00007C00 ------+
@@ -34,7 +43,8 @@ run with `nix run git+https://git.mtgmonkey.net/andromeda/bootler#bootler`
 +------ 0x00002000 ------+
 | PML4T                  |
 +------ 0x00001000 ------+
-| free                   |
+|                        |
+|                        |
 +------ 0x00000500 ------+
 | bios stuff             |
 +------ 0x00000000 ------+
