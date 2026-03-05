@@ -49,3 +49,7 @@ run with `nix run git+https://git.mtgmonkey.net/andromeda/bootler#bootler`
 | bios stuff             |
 +------ 0x00000000 ------+
 ```
+
+---
+
+this project follows [Common Changelog](https://common-changelog.org) guidelines
