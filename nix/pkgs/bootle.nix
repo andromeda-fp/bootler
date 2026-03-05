@@ -20,6 +20,7 @@ in (naersk'.buildPackage {
 
   # just library build
   copyBins = false;
+  copyLibs = true;
   release = true;
 
   # build std
