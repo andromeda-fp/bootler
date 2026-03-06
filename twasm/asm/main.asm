@@ -68,7 +68,7 @@ copy_token:
 ; rsi -> word to be written
 ;
 ; returned:
-; rax = byte that was read
+; al = byte that was read; the rest of rax is zeroed
 ; ------------------------------------------------------------------------------
 
 copy_byte:
