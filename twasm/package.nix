@@ -28,6 +28,7 @@ stdenv.mkDerivation {
 
     ${qemu}/bin/qemu-system-x86_64 \
       -nographic \
+      -s \
       -drive file=./.bootle/disk,format=raw,index=0,media=disk
 
     rm ./.bootle -r
