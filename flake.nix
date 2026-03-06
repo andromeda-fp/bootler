@@ -19,15 +19,15 @@
   }: let
     system = "x86_64-linux";
     pkgs = nixpkgs.legacyPackages.${system};
-    pkgsWithRustOverlay = import nixpkgs {
-      inherit system;
-      overlays = [(import rust-overlay)];
-    };
+    pkgsWithRustOverlay = pkgs.extend (import rust-overlay);
   in {
     packages.${system} = {
       bootler = pkgs.callPackage ./bootler/package.nix {};
       bootle = pkgsWithRustOverlay.callPackage ./bootle/package.nix {
-        naersk = naersk;
+        inherit naersk;
+        bootler = self.packages.${system}.bootler;
+      };
+      twasm = pkgs.callPackage ./twasm/package.nix {
         bootler = self.packages.${system}.bootler;
       };
     };
@@ -35,6 +35,7 @@
       inputsFrom = [
         self.packages.${system}.bootle
         self.packages.${system}.bootler
+        self.packages.${system}.twasm
       ];
     };
   };
