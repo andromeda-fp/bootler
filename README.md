@@ -12,6 +12,8 @@ hobby 1-stage legacy mode bootloader
 
 status: gets to long mode, loads+jumps to kernel, starts idt and gdt... :)
 
----
+# twasm
 
-this project follows [Common Changelog](https://common-changelog.org) guidelines
+hobby self-hosted assembler
+
+status: basically nothing, come back later
