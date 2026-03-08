@@ -1,6 +1,6 @@
 # twasm
 
-this will be a self hosted, very minimal subset of 64 bit asm
+this will be a self hosted, very minimal subset of nasm-style 64 bit asm
 
 ### goals
 
