@@ -403,6 +403,11 @@ test_get_tte_type:
   cmp al, 0x02      ; register
   jne .fail
 
+  mov di, 0x0056    ; mov
+  call get_tte_type
+  cmp al, 0x01      ; operator
+  jne .fail
+
   mov di, 0xFFFF    ; unrecognised token
   call get_tte_type
   cmp al, UNRECOGNISED_ID_TYPE
@@ -437,6 +442,11 @@ test_get_tte_typed_metadata:
   mov di, 0x0003              ; rdx
   call get_tte_typed_metadata
   cmp al, 0x03                ; width: 64 bits
+  jne .fail
+
+  mov di, 0x0056              ; mov
+  call get_tte_typed_metadata
+  cmp al, 0x02                ; # operands
   jne .fail
 
   mov di, 0xFFFF              ; unrecognised token
