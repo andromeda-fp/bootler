@@ -824,9 +824,6 @@ elemb:
     mov rax, 1 ; return 1; dl an element of list
     ret
 
-  .f db "found", 0x0A, 0x00
-  .nf db "not found", 0x0A, 0x00
-
 ; ------------------------------------------------------------------------------
 ; clear_token_table
 ;
@@ -1141,8 +1138,6 @@ msg_welcome db "Welcome to Twasm", 0x0A, 0x00
 msg_halt db "halted.", 0x0A, 0x00
 
 token_terminator_8 db 0x00, " ", 0x0A, 0x0D, ",", 0x00, 0x00, 0x00
-
-debug_string db "debug_string", 0x0A, 0x00
 
 ; test program
 program:
