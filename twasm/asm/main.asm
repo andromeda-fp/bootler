@@ -24,6 +24,9 @@ TEST_LINE_LENGTH equ 80 ; right border of test suite results
 
 [bits 64]
 [org LOAD_ADDR]
+[default abs]   ; TODO see if I actually need to do this
+                ; afaik absolute addressing is not harmful on bare metal
+                ; reasoning: stops annoying warning =D
 
 start:
   mov rsp, STACK_ADDR ; we might need more stack space, let's just be safe
@@ -200,7 +203,7 @@ assemble:
     ret
 
   ; runs dec on .pending_operator_num_args
-  .dec_num_args
+  .dec_num_args:
     push rax
     mov al, [.pending_operator_num_args]
     dec al
@@ -208,7 +211,7 @@ assemble:
     pop rax
     ret
 
-  .reset_state
+  .reset_state:
     ; I don't actually know if these `word` and `byte` directives are needed
     ; TODO check that. I think they are, becasue Nasm doesn't record the size
     ; of labels?

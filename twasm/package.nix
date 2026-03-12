@@ -10,7 +10,11 @@ stdenv.mkDerivation {
   version = "0.1.0";
   src = ./.;
   buildPhase = ''
-    ${nasm}/bin/nasm asm/main.asm -o out.bin
+    ${nasm}/bin/nasm \
+      asm/main.asm \
+      -o out.bin \
+      -w+all \
+      -w-reloc-abs
   '';
   installPhase = ''
     dd if=/dev/zero of=disk bs=512 count=2880
