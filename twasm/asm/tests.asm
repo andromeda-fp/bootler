@@ -341,7 +341,7 @@ test_evaluate_constant:
   cmp rdx, 0x00
   jne .fail
 
-  ; PI
+  ; PI x
   mov rdi, .case3h ; addr of constant
   mov rsi, 18      ; length of constant
   call evaluate_constant
@@ -350,13 +350,22 @@ test_evaluate_constant:
   cmp rdx, 0x00
   jne .fail
 
-  ; PI
+  ; PI q
   mov rdi, .case0q
   mov rsi, 16
   call evaluate_constant
   cmp rax, [.case0q_solution]
   jne .fail
   cmp rdx, 0x01
+  jne .fail
+
+  ; PI b
+  mov rdi, .case0b
+  mov rsi, 66
+  call evaluate_constant
+  cmp rax, [.case0b_solution]
+  jne .fail
+  cmp rdx, 0x02
   jne .fail
 
   .pass:
@@ -379,6 +388,9 @@ test_evaluate_constant:
 
   .case0q db "0q31103755242102"
   .case0q_solution dq 0q31103755242102
+
+  .case0b db "0b0110011001101001011100100111001101110100001000000011011000110100"
+  .case0b_solution dq 0b0110011001101001011100100111001101110100001000000011011000110100
 
 msg_pass:
   db 0x0A
