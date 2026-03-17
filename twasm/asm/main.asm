@@ -732,9 +732,11 @@ tokenise:
 ; | 0x00 | 0x | hexidecimal  |
 ; | 0x01 | 0q | octal        |
 ; | 0x02 | 0b | binary       |
+; | 0x03 | '' | ascii char   |
+; | 0x04 | "" | ascii string |
 ; | 0xFF |    | unrecognised |
 ;
-; where `p.` is the prefix
+; where `p.` is the prefix or otherwise indicator
 ;
 ; parameters:
 ; rdi -> first byte of constant
@@ -750,39 +752,61 @@ evaluate_constant:
                 ; rdi -> current byte of constant
   xor eax, eax  ; rax = value of constant
 
-  ; TODO fix this cheap trick xD
+  ; each case pushes the return value of dl into `rcx`, which is popped into dl
+  ; to return
+
   mov dl, [rdi]
   dec rsi ; one fewer byte left
   inc rdi ; point to next byte
+
+  ; all numeric prefixes further handled in .numeric
   cmp dl, '0'
-  jne .unrecognised
+  je .numeric
 
-  mov dl, [rdi]
-  dec rsi ; one fewer byte left
-  inc rdi ; point to next byte
-
-  ; hex case
-  mov rcx, 0x00
+  ; char case
+  mov rcx, 0x03
   push rcx
-  cmp dl, 'x'
-  je .hex_loop
+  cmp dl, "'"
+  je .chr
   pop rcx
 
-  ; octal case
-  mov rcx, 0x01
+  ; str case
+  mov rcx, 0x04
   push rcx
-  cmp dl, 'q'
-  je .oct_loop
-  pop rcx
-
-  ; binary case
-  mov rcx, 0x02
-  push rcx
-  cmp dl, 'b'
-  je .bin_loop
+  xor ecx, ecx ; rcx = number of times right-rolled
+  cmp dl, '"'
+  je .str
   pop rcx
 
   jmp .unrecognised
+
+  .numeric:
+    mov dl, [rdi]
+    dec rsi ; one fewer byte left
+    inc rdi ; point to next byte
+
+    ; hex case
+    mov rcx, 0x00
+    push rcx
+    cmp dl, 'x'
+    je .hex_loop
+    pop rcx
+
+    ; octal case
+    mov rcx, 0x01
+    push rcx
+    cmp dl, 'q'
+    je .oct_loop
+    pop rcx
+
+    ; binary case
+    mov rcx, 0x02
+    push rcx
+    cmp dl, 'b'
+    je .bin_loop
+    pop rcx
+
+    jmp .unrecognised
 
   .hex_loop:
     cmp rsi, 0 ; make sure we're in range
@@ -848,6 +872,60 @@ evaluate_constant:
     dec rsi
     inc rdi
     jmp .bin_loop
+
+  .chr:
+    mov al, [rdi]
+
+    ; bound check byte as printable char
+    cmp al, 0x20
+    jl .unrecognised
+    cmp al, 0x7E
+    jg .unrecognised
+
+    dec rsi
+    inc rdi
+    mov dl, [rdi]
+    cmp dl, "'"
+    jne .unrecognised
+
+    jmp .break
+
+  .str:
+    ; TODO range check rcx / return string longer as a register
+    cmp rsi, 1 ; range check
+    je .str_break
+
+    ror rax, 8
+    inc rcx
+
+    mov dl, [rdi]
+
+    ; bound check byte as printable char
+    cmp dl, 0x20
+    jl .unrecognised
+    cmp dl, 0x7E
+    jg .unrecognised
+
+    or al, dl
+
+    dec rsi
+    inc rdi
+
+    jmp .str
+
+  .str_break:
+    cmp rcx, 1             ; for each [1..rcx]
+    jle .str_break_for_good
+    rol rax, 8             ; roll left to make up for the roll right earlier
+    dec rcx
+    jmp .str_break
+
+  .str_break_for_good:
+    mov dl, [rdi]
+    cmp dl, '"'
+    jne .unrecognised
+
+    jmp .break
 
   .break:
     pop rdx
