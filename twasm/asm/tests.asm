@@ -294,32 +294,71 @@ test_get_opcode:
   call print.test
 
   mov di, 0x0053 ; xor
-  mov sil, 0b
+  mov sil, 0
   call get_opcode
   cmp al, 0x31
   jne .fail
+  cmp dl, 0q0
+  jne .fail
 
   mov di, 0x0053 ; xor
-  mov sil, 1b
+  mov sil, 1
   call get_opcode
   cmp al, 0x33
   jne .fail
+  cmp dl, 0q0
+  jne .fail
 
+  mov di, 0x0053 ; xor
+  mov sil, 2
+  call get_opcode
+  cmp al, 0x81
+  jne .fail
+  cmp dl, 0q6
+  jne .fail
+
+  mov di, 0x0053 ; xor
+  mov sil, 3
+  call get_opcode
+  cmp al, 0x83
+  jne .fail
+  cmp dl, 0q6
+  jne .fail
 
   mov di, 0x0054  ; inc
-  mov sil, 0b
+  mov sil, 0
   call get_opcode
   cmp al, 0xFF
   jne .fail
+  cmp dl, 0q0
+  jne .fail
+
+  mov di, 0x0055  ; dec
+  mov sil, 0
+  call get_opcode
+  cmp al, 0xFF
+  jne .fail
+  cmp dl, 0q1
+  jne .fail
 
   mov di, 0x004F  ; hlt
-  mov sil, 0b
+  mov sil, 0
   call get_opcode
   cmp al, 0xF4
   jne .fail
+  cmp dl, 0q0
+  jne .fail
+
+  mov di, 0x0059  ; call
+  mov sil, 0q0
+  call get_opcode
+  cmp al, 0xFF
+  jne .fail
+  cmp dl, 0q2
+  jne .fail
 
   mov di, 0x0003  ; rdx (not an operator)
-  mov sil, 0b
+  mov sil, 0q0
   call get_opcode
   cmp al, UNRECOGNISED_ID_OPCODE
   jne .fail
